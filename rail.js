@@ -72,6 +72,8 @@ function fit(img, opts) {
     var topUnits = opts.top === 'center' ? (ratio * 100 - bh * s) / 2 : opts.top * ratio * 100;
     var top = topUnits - b.y0 * nh * s;
     img.style.cssText = 'position:absolute;right:auto;bottom:auto;width:' + w.toFixed(3) + '%;left:' + left.toFixed(3) + '%;top:' + (top / ratio).toFixed(3) + '%;height:auto;max-width:none';
+    /* bottom of the visible garment, as a fraction of the container height, for the floor shadow */
+    img.style.setProperty('--gbot', ((topUnits + bh * s) / (ratio * 100)).toFixed(4));
     img.classList.toggle('is-photo', !!b.opaque);
     img.classList.add('is-fit');
   };
@@ -95,7 +97,7 @@ function Rail(root, products, o) {
   root.innerHTML = '';
   var wrap = document.createElement('div'); wrap.className = 'rail3d'; wrap.dir = 'ltr';
   var stage = document.createElement('div'); stage.className = 'rail3d-stage'; stage.tabIndex = 0;
-  stage.setAttribute('role', 'region'); stage.setAttribute('aria-roledescription', 'carousel'); stage.setAttribute('aria-label', 'מסילת הבגדים');
+  stage.setAttribute('role', 'region'); stage.setAttribute('aria-roledescription', 'carousel'); stage.setAttribute('aria-label', 'Clothing rail');
   var ring = document.createElement('div'); ring.className = 'rail3d-ring';
   var svg = document.createElementNS(SVGNS, 'svg'); svg.setAttribute('class', 'rail3d-bar'); svg.setAttribute('aria-hidden', 'true');
   stage.appendChild(svg); stage.appendChild(ring); wrap.appendChild(stage); root.appendChild(wrap);
@@ -108,7 +110,7 @@ function Rail(root, products, o) {
     var p = products[slot % P];
     var g = document.createElement('div'); g.className = 'g3d'; g.dataset.slot = slot;
     g.innerHTML = '<div class="g3d-swing"><button type="button" class="g3d-turn" tabindex="-1" aria-label="' + p.name + '">' +
-      '<span class="g3d-glow-wrap" aria-hidden="true"><span class="g3d-glow"></span></span>' + (o.hanger !== false ? HOOK : '') +
+      '<span class="g3d-glow-wrap" aria-hidden="true"><span class="g3d-glow"></span></span><span class="g3d-floor" aria-hidden="true"></span>' + (o.hanger !== false ? HOOK : '') +
       '<span class="g3d-face is-on" data-face="0"><img alt="" draggable="false" decoding="async"></span>' +
       '<span class="g3d-face" data-face="1"><img alt="" draggable="false" decoding="async" loading="lazy"></span>' +
       '</button></div>';

@@ -299,3 +299,112 @@ footer .eyebrow{color:rgba(255,255,255,.45)}
   .rv,.wi{opacity:1;transform:none}.sw{opacity:1}
   .reel{height:auto}.reel-sticky{height:auto;display:block}.reel-title{position:static;padding:40px 0}.reel-frame{position:relative;clip-path:none;aspect-ratio:1}
 }
+
+/* =====================================================================
+   v3 — Daily Reminder treatment: soft white studio, subtle depth,
+   floor shadows under the garments, silver rail, English / LTR.
+   ===================================================================== */
+:root{--studio:linear-gradient(180deg, rgba(255,255,255,0) 80%, #fff 100%), radial-gradient(130% 75% at 50% -5%, #ffffff 0%, #fdfdfc 38%, #f4f3f1 78%, #eeedea 100%);
+  --garment-shadow: drop-shadow(0 2px 1.5px rgba(30, 24, 18, .1)) drop-shadow(0 24px 22px rgba(30, 24, 18, .2))}
+body{background:#fff}
+
+/* curtain: soft white */
+#curtain{background:#fff}
+#curtain .c-line{background:rgba(15,14,12,.1)}
+#curtain .c-line::after{background:#17140F;transform-origin:left}
+
+/* header: light */
+header{color:var(--ink)}
+header.scrolled,header.solid{background:rgba(255,255,255,.82);color:var(--ink);border-color:var(--line);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.brand .lb{opacity:1}
+
+/* hero: studio white with a soft floor */
+.hero{background:var(--studio);color:var(--ink)}
+.hero-bg::before{background:radial-gradient(34% 46% at 50% 55%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%)}
+.hero-bg::after{content:'';position:absolute;inset:auto 0 0;height:38%;background:
+  radial-gradient(46% 34% at 50% 34%, rgba(40, 32, 24, .075), rgba(40, 32, 24, 0) 70%),
+  linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(120, 110, 98, .05) 22%, rgba(255,255,255,0) 100%)}
+.sun{display:none}
+.wm{color:transparent;-webkit-text-stroke:1px rgba(23,20,15,.05)}
+.hero .eyebrow{color:var(--mute)}
+.hero h1 i{color:var(--ink);font-style:italic}
+.cap-no{color:var(--mute)}
+.cap p{color:var(--mute)}
+.cap-price{border-color:rgba(15,14,12,.2)}
+.rail-nav>button{border-color:rgba(0,0,0,.12);background:rgba(255,255,255,.6)}
+.rail-nav>button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.rail-dots button{background:rgba(0,0,0,.18)}
+.rail-dots button.on{background:var(--ink)}
+.hint{color:rgba(23,20,15,.45)}
+
+/* rail: silver bar + silver hooks, Daily Reminder garment shadow */
+.rail3d-bar{filter:drop-shadow(0 5px 4px rgba(0,0,0,.22)) drop-shadow(0 18px 14px rgba(0,0,0,.08))}
+.g3d-hook path{stroke:#9a9da4;stroke-width:2.8}
+.g3d-hook circle{fill:#b9bcc2}
+.g3d-face img{filter:var(--garment-shadow)}
+.g3d-glow{background:radial-gradient(closest-side, rgba(255,255,255,.95), rgba(236, 230, 222, .5) 55%, rgba(255,255,255,0) 100%)}
+/* floor / contact shadow under each hanging piece */
+.g3d-floor{position:absolute;left:14%;right:14%;top:95.5%;height:7%;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(closest-side, rgba(40,32,24,.26), rgba(40,32,24,.10) 55%, rgba(40,32,24,0) 100%);filter:blur(3px)}
+
+/* marquee: quiet */
+.marquee{background:#fff;color:var(--ink);border-block:1px solid var(--line);padding:18px 0}
+.track{font-style:normal;letter-spacing:.04em}
+.track span::after{color:#9a9da4;opacity:1}
+
+/* cards */
+.collection{background:#fff}
+.studio{background:radial-gradient(120% 90% at 50% 10%, #ffffff 0%, #f6f5f3 70%, #efeeeb 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.035)}
+.studio img{filter:drop-shadow(0 2px 1.5px rgba(30,24,18,.1)) drop-shadow(0 18px 16px rgba(30,24,18,.18))}
+.studio .floor{position:absolute;left:20%;right:20%;height:6%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(40,32,24,.24), rgba(40,32,24,.09) 55%, rgba(40,32,24,0) 100%);filter:blur(3px)}
+.face{box-shadow:0 30px 60px -36px rgba(30,24,18,.35),0 0 0 1px rgba(0,0,0,.035) inset}
+.big-no{-webkit-text-stroke-color:rgba(23,20,15,.16)}
+.flip:hover .turn{background:var(--ink)}
+.pc-body .n{color:var(--mute)}
+.mini:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.dots i.on{background:var(--ink)}
+
+/* story */
+.story{background:var(--studio)}
+.story::before{background:radial-gradient(closest-side,rgba(120,110,98,.06),transparent)}
+.sig{color:var(--ink)}
+
+/* reel stays as is (video) but sits on white */
+.reel{background:#fff}
+
+/* categories + trust: light */
+.dark-block{background:linear-gradient(180deg,#fff,#f6f5f3 60%,#fff);color:var(--ink)}
+.dark-block .eyebrow{color:var(--mute)}
+.dark-block h2 i{color:var(--ink)}
+.cat{border-color:rgba(0,0,0,.06);background:radial-gradient(120% 90% at 50% 10%, #ffffff 0%, #f6f5f3 70%, #efeeeb 100%);box-shadow:0 24px 50px -36px rgba(30,24,18,.35)}
+.cat::before{background:var(--ink)}
+.cat:hover,.cat:focus-visible{color:#fff}
+.cat .num{-webkit-text-stroke-color:rgba(23,20,15,.45)}
+.cat:hover .num{-webkit-text-stroke-color:rgba(255,255,255,.7)}
+.trust{border-color:var(--line)}
+.tr svg{stroke:var(--ink)}
+
+/* instagram */
+.insta{background:linear-gradient(180deg,#fff,#f4f3f1)}
+.insta .handle:hover{color:var(--mute)}
+
+/* footer: soft light */
+footer{background:#f4f3f1;color:var(--ink);border-top:1px solid var(--line)}
+.fsmall{color:var(--mute)}
+footer .eyebrow{color:var(--mute)}
+.flist{color:rgba(23,20,15,.85)}
+.flist a{border-color:rgba(23,20,15,.25)}
+.flist a:hover{color:var(--mute);border-color:var(--mute)}
+.legal{border-color:var(--line);color:var(--mute)}
+.sketch{color:var(--mute)}
+
+/* fab + buttons */
+.fab{box-shadow:0 14px 30px -10px rgba(0,0,0,.4)}
+.fab:hover{background:#2a2723}
+.btn:hover{background:#2a2723;box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+.pill:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+nav a:not(.pill)::after{background:var(--ink)}
+.sheet-info .eyebrow{color:var(--mute)}
+::selection{background:var(--ink);color:#fff}
+.brand .lb{position:static}

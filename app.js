@@ -10,9 +10,9 @@ var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
 var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); };
 var ltr = function(t){ return esc(t).replace(/(\d[\d:–.]*(?:\s?₪)?)/g, '<bdi dir="ltr">$1</bdi>'); };
 var waLink = function(msg){ return 'https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(msg); };
-var wa = waLink('היי, אשמח לפרטים על הקולקציה');
+var wa = waLink('Hi, I’d like more details about the collection');
 var no = function(i){ return '<bdi dir="ltr">Nº ' + ('0' + (i+1)).slice(-2) + '</bdi>'; };
-var priceTxt = function(p){ return p.price ? '₪' + p.price : 'מחיר יעודכן'; };
+var priceTxt = function(p){ return p.price ? '₪' + p.price : 'Price coming soon'; };
 
 /* ---------- contact links ---------- */
 ['hdrWa','fWa','fab'].forEach(function(id){ var a = document.getElementById(id); if (a) a.href = wa; });
@@ -26,7 +26,7 @@ $('#fHours').innerHTML = ltr(S.hours); $('#fShip').innerHTML = ltr(S.shipping);
 $('#yr').textContent = new Date().getFullYear();
 
 /* ---------- marquee ---------- */
-var words = ['HOUSE OF HELIOS'].concat(S.categories.map(function(c){ return c.name; })).concat(S.categories.map(function(c){ return c.en.toUpperCase(); }));
+var words = ['HOUSE OF HELIOS'].concat(S.categories.map(function(c){ return c.name; })).concat(['MEN’S FASHION']);
 var run = words.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('');
 $('#marquee').innerHTML = run + run + run + run;
 
@@ -37,14 +37,14 @@ function paintSheet(){
   img.classList.add('swap');
   setTimeout(function(){
     window.HeliosFallback(img, side === 'front' ? p.frontPhoto : p.backPhoto);
-    img.src = p[side]; img.alt = p.name + (side === 'front' ? ' — מקדימה' : ' — מאחור');
+    img.src = p[side]; img.alt = p.name + (side === 'front' ? ' — front' : ' — back');
     window.HeliosFit(img, { top:'center', maxW:.84, maxH:.86, ratio:1.25 });
     img.classList.remove('swap');
   }, 160);
   $('#sheetNo').innerHTML = no(cur) + ' · HOUSE OF HELIOS';
   $('#sheetName').textContent = p.name; $('#sheetMeta').textContent = p.color + ' · ' + p.note;
   $('#sheetPrice').textContent = priceTxt(p);
-  $('#sheetWa').href = waLink('היי, אשמח לפרטים על ' + p.name + ' (' + p.color + ')');
+  $('#sheetWa').href = waLink('Hi, I’d like more details about the ' + p.name + ' (' + p.color + ')');
   $('#sheetF').classList.toggle('on', side === 'front'); $('#sheetB').classList.toggle('on', side === 'back');
 }
 function openSheet(i, s){ cur = i; side = s || 'front'; paintSheet(); sheet.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(function(){ sheet.classList.add('open'); }); }
@@ -67,7 +67,7 @@ function caption(i, face){
   var cap = $('#cap');
   cap.classList.remove('in');
   setTimeout(function(){
-    cap.innerHTML = '<div class="cap-no">' + no(i) + ' <i>✦</i> ' + (face ? 'מאחור' : 'מקדימה') + '</div><h3>' + esc(p.name) + '</h3><p>' + esc(p.color) + ' · <span class="cap-price">' + priceTxt(p) + '</span></p>';
+    cap.innerHTML = '<div class="cap-no">' + no(i) + ' <i>✦</i> ' + (face ? 'Back' : 'Front') + '</div><h3>' + esc(p.name) + '</h3><p>' + esc(p.color) + ' · <span class="cap-price">' + priceTxt(p) + '</span></p>';
     cap.classList.add('in');
   }, 140);
 }
@@ -84,19 +84,19 @@ railDots.forEach(function(d, i){ d.onclick = function(){ rail.goToProduct(i); };
 var TURN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4h-4"/></svg>';
 $('#shelf').innerHTML = S.products.map(function(p, i){
   return '<article class="pc rv" style="--d:' + (i*0.08) + 's" data-i="' + i + '">' +
-    '<div class="pc-tilt"><div class="flip" tabindex="0" role="button" aria-label="הפוך את ' + esc(p.name) + '">' +
-      '<div class="face front"><div class="studio"><img alt="' + esc(p.name) + ' — מקדימה" decoding="async"></div><span class="chip">קדימה</span><span class="big-no">' + ('0' + (i+1)).slice(-2) + '</span><span class="turn">' + TURN + '</span></div>' +
-      '<div class="face back"><div class="studio"><img alt="' + esc(p.name) + ' — מאחור" decoding="async" loading="lazy"></div><span class="chip">אחורה</span><span class="big-no">' + ('0' + (i+1)).slice(-2) + '</span><span class="turn">' + TURN + '</span></div>' +
+    '<div class="pc-tilt"><div class="flip" tabindex="0" role="button" aria-label="Turn around: ' + esc(p.name) + '">' +
+      '<div class="face front"><div class="studio"><img alt="' + esc(p.name) + ' — front" decoding="async"></div><span class="chip">Front</span><span class="big-no">' + ('0' + (i+1)).slice(-2) + '</span><span class="turn">' + TURN + '</span></div>' +
+      '<div class="face back"><div class="studio"><img alt="' + esc(p.name) + ' — back" decoding="async" loading="lazy"></div><span class="chip">Back</span><span class="big-no">' + ('0' + (i+1)).slice(-2) + '</span><span class="turn">' + TURN + '</span></div>' +
     '</div></div>' +
     '<div class="pc-body"><div class="n">' + no(i) + '</div><h3>' + esc(p.name) + '</h3><div class="meta">' + esc(p.color) + ' · ' + esc(p.note) + '</div>' +
-    '<div class="row"><span class="price">' + priceTxt(p) + '</span><button class="mini" data-zoom>לצפייה</button></div></div>' +
+    '<div class="row"><span class="price">' + priceTxt(p) + '</span><button class="mini" data-zoom>View</button></div></div>' +
   '</article>';
 }).join('');
 $$('.pc').forEach(function(card){
   var i = +card.dataset.i, p = S.products[i], imgs = $$('img', card);
   window.HeliosFallback(imgs[0], p.frontPhoto); window.HeliosFallback(imgs[1], p.backPhoto);
   imgs[0].src = p.front; imgs[1].src = p.back;
-  imgs.forEach(function(im){ window.HeliosFit(im, { top:'center', maxW:.8, maxH:.82, ratio:1.25 }); });
+  imgs.forEach(function(im){ window.HeliosFit(im, { top:'center', maxW:.8, maxH:.82, ratio:1.25 }); var st=im.parentNode; var fl=document.createElement('span'); fl.className='floor'; fl.setAttribute('aria-hidden','true'); st.insertBefore(fl, im); var set=function(){ var b=parseFloat(im.style.getPropertyValue('--gbot')); if (b) fl.style.top = (b*100 - 3).toFixed(2) + '%'; }; im.addEventListener('load', function(){ setTimeout(set, 0); }); setTimeout(set, 300); });
   var flip = $('.flip', card), toggle = function(){ card.classList.toggle('flipped'); };
   flip.addEventListener('click', toggle);
   flip.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
@@ -123,7 +123,7 @@ new IntersectionObserver(function(en){ if (en[0].isIntersecting && !hinted){ hin
 var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 $('#catGrid').innerHTML = S.categories.map(function(c, i){
   return '<a class="cat rv" style="--d:' + (i*0.08) + 's" href="' + esc(c.url) + '" target="_blank" rel="noopener"><div class="num">0' + (i+1) + '</div>' +
-    '<div class="go"><div><h3>' + esc(c.name) + '</h3><div class="en">' + esc(c.en) + '</div></div><span class="arrow">' + ARROW + '</span></div></a>';
+    '<div class="go"><div><h3>' + esc(c.name) + '</h3><div class="en">EXPLORE</div></div><span class="arrow">' + ARROW + '</span></div></a>';
 }).join('');
 var ICON = {
   truck:'<svg viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="16.5" cy="17.5" r="1.7"/></svg>',
@@ -132,10 +132,10 @@ var ICON = {
   chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>'
 };
 $('#trust').innerHTML = [
-  ['truck','משלוחים מהירים לכל הארץ', S.shipping],
-  ['ret','מקבלים החזרות בכפוף לתקנון','לפי תקנון האתר'],
-  ['lock','אתר מאובטח באמצעות SSL','תשלום מאובטח'],
-  ['chat','איסוף עצמי בתיאום מראש','בוואטסאפ · ' + S.hours]
+  ['truck','Fast delivery across Israel', S.shipping],
+  ['ret','Returns accepted, subject to the terms','As stated in the site terms'],
+  ['lock','Site secured with SSL','Secure payment'],
+  ['chat','Self-pickup by prior arrangement','On WhatsApp · ' + S.hours]
 ].map(function(t, i){ return '<div class="tr rv" style="--d:' + (i*0.08) + 's">' + ICON[t[0]] + '<b>' + esc(t[1]) + '</b><span>' + ltr(t[2]) + '</span></div>'; }).join('');
 
 /* ---------- word-split headlines & scrub paragraphs ---------- */
