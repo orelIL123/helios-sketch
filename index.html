@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HELIOS — אופנת גברים · סקיצה</title>
+<meta name="description" content="סקיצת עיצוב לאתר החדש של הליוס — אופנת גברים. טיוטה להצגה בלבד.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/cg-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-loading">
+
+<div id="curtain" aria-hidden="true"><img src="images/helios-logo-black.png" alt=""></div>
+
+<header id="top"><div class="wrap">
+  <a class="brand" href="#hero" aria-label="HELIOS"><img src="images/helios-logo-black.png" alt="House of Helios"></a>
+  <nav>
+    <a href="#collection">הקולקציה</a><a href="#story">הסיפור</a><a href="#categories">קטגוריות</a><a href="#contact">צור קשר</a>
+    <a class="pill dark" id="hdrWa" target="_blank" rel="noopener">וואטסאפ</a>
+  </nav>
+</div></header>
+
+<section class="hero" id="hero">
+  <div class="wrap hero-copy">
+    <div class="eyebrow rv">HOUSE OF HELIOS · אופנת גברים</div>
+    <h1 data-split>אופנה גברית <i>מדויקת</i> ומעודכנת.</h1>
+    <p class="rv" style="--d:.5s">מותג גברי צעיר ודינאמי שמציג קולקציות עדכניות ובאיכות גבוהה — למביני עניין.</p>
+    <div class="cta-row rv" style="--d:.65s">
+      <a class="btn" href="#collection">לקולקציה</a>
+      <a class="btn ghost" id="heroWa" target="_blank" rel="noopener">שיחה בוואטסאפ</a>
+    </div>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="wm">HELIOS</div>
+    <div id="floaters"></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<section class="collection" id="collection">
+  <div class="wrap head">
+    <div>
+      <div class="eyebrow rv">THE COLLECTION · Nº 04</div>
+      <h2 data-split>הקולקציה — <i>מקדימה ומאחור</i></h2>
+    </div>
+    <p class="rv">לחצו על פריט כדי להפוך אותו ולראות את הגב.</p>
+  </div>
+  <div class="shelf-wrap">
+    <div class="shelf" id="shelf"></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="story" id="story"><div class="wrap">
+  <div class="eyebrow rv">הסיפור שלנו</div>
+  <p class="big" data-words>הליוס ישראל הוקמה במטרה להפוך חלום קטן למציאות גדולה. מציאות שנוצרה מתוך סקרנות ותשוקה אישית לחדש וליצור, ובעיקר מתוך אהבה לאופנה ועיצוב.</p>
+  <p class="small rv">אנו בהליוס מבטיחים להיות קשובים לצרכים ולרצונות שלכם, להביא סטייל, לעצב איכות ולתת שירות — ועם יד על הדופק להתעדכן לפי קווי האופנה הבינלאומיים, לצד שמירה על נאמנות לרוח המותג.</p>
+</div></section>
+
+<section class="reel" id="reel">
+  <div class="reel-sticky">
+    <div class="reel-title"><div class="eyebrow">בתוך החנות</div><h2 class="serif">הבגדים <i>בתנועה</i></h2></div>
+    <div class="reel-frame" id="reelFrame">
+      <video id="reelVideo" src="video/helios-reel.mp4" poster="video/helios-reel-poster.jpg" muted loop playsinline preload="metadata"></video>
+      <div class="reel-cap"><span>HOUSE OF HELIOS</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cats" id="categories"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow rv">קטגוריות</div><h2 data-split>כל מה שגבר <i>צריך</i></h2></div>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+</div></section>
+
+<section class="trust"><div class="wrap" id="trust"></div></section>
+
+<section class="insta"><div class="wrap">
+  <div class="eyebrow rv">INSTAGRAM</div>
+  <a class="handle rv" id="igLink" target="_blank" rel="noopener"></a>
+  <p class="rv">הקולקציות החדשות, ישר מהחנות.</p>
+  <a class="btn ghost rv" id="igBtn" target="_blank" rel="noopener">בקרו אותנו באינסטגרם</a>
+</div></section>
+
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div>
+      <img class="flogo" src="images/helios-logo-white.png" alt="House of Helios">
+      <p class="fsmall">אופנת גברים · קולקציות עדכניות ובאיכות גבוהה.</p>
+    </div>
+    <div>
+      <div class="eyebrow">צור קשר</div>
+      <ul class="flist">
+        <li><a id="fPhone"></a></li>
+        <li><a id="fMail"></a></li>
+        <li><a id="fWa" target="_blank" rel="noopener">וואטסאפ</a></li>
+        <li><a id="fIg" target="_blank" rel="noopener"></a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="eyebrow">שעות ומשלוחים</div>
+      <ul class="flist"><li id="fHours"></li><li id="fShip"></li><li>איסוף עצמי בתיאום מראש בוואטסאפ</li></ul>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© <span id="yr"></span> HELIOS</span>
+    <span class="sketch">סקיצת עיצוב להצגה בלבד — לא האתר הסופי</span>
+  </div>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.8-.1 1.3Z"/></svg><span>וואטסאפ</span></a>
+
+<div class="lb" id="lb" hidden>
+  <button class="lb-x" id="lbX" aria-label="סגירה">×</button>
+  <div class="lb-img"><img id="lbImg" alt=""></div>
+  <div class="lb-bar">
+    <div class="lb-name" id="lbName"></div>
+    <div class="seg" role="tablist"><button id="lbF" class="on">קדימה</button><button id="lbB">אחורה</button></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
